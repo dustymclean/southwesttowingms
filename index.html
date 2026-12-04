@@ -1109,7 +1109,7 @@ details{border:var(--line);margin:8px 0;padding:10px 14px}summary{font-weight:70
 <label for="tf-where">Where are you?</label><input id="tf-where" name="where" value="" placeholder="Mile marker, exit, road or address">
 <label for="tf-to">Where should it go?</label><input id="tf-to" name="to" placeholder="Home, shop or your choice">
 <label for="tf-note">Anything else?</label><textarea id="tf-note" name="note" rows="2"></textarea>
-<p><label style="display:inline;font-weight:400"><input type="checkbox" name="gps" checked style="width:auto"> Attach my GPS location</label></p>
+<p>Next: choose your map, share GPS or enter a landmark, and review your text before sending.</p>
 <button type="submit" class="btn btn-red big">Send by text →</button> <a class="btn btn-black big" href="tel:+16012801312">Or call</a></form></section>
 <section class="w"><h2>From the crew</h2><div class="cards"><a class="card" href="articles/dont-drive-drunk-dont-play-behind-the-wheel/"><h3>Don&#x27;t Drive Drunk, Don&#x27;t Play Behind the Wheel: A Southwest Mississippi Tow Crew&#x27;s Plea</h3><p>Drunk driving and distracted driving kill thousands every year. A Brookhaven, MS tow company explains the numbers, Mississippi&#x27;s DUI and tex…</p></a><a class="card" href="articles/redneck-uber-truck-and-driver-home/"><h3>On the Wrong Side of a Good Time? Call the Redneck Uber: You and Your Truck Home in One Trip</h3><p>Southwest Towing&#x27;s ride-home service loads your vehicle on our flatbed and gets you home, all in one trip. Serving Brookhaven, MS south to t…</p></a><a class="card" href="articles/ran-out-of-gas-southwest-mississippi/"><h3>Ran Out of Gas in Southwest Mississippi? Here&#x27;s Exactly What to Do (Hint: Scott Brings It to You)</h3><p>Out of gas on I-55, US-84 or a back road near Brookhaven, MS? Here&#x27;s what to do, step by step, and how Southwest Towing&#x27;s fuel delivery gets…</p></a><a class="card" href="articles/proper-motorcycle-towing-mississippi/"><h3>Proper Motorcycle Towing: Why Your Bike Rides the Flatbed With Southwest Towing</h3><p>Motorcycle towing done right in Brookhaven, McComb, Jackson and Southwest Mississippi: flatbed transport, soft-tie strapping, and a crew fro…</p></a><a class="card" href="articles/stuck-in-a-mississippi-ditch-winch-out-guide/"><h3>Stuck in a Mississippi Ditch? A Plain-Talk Guide to Winch-Outs (and What Not to Do)</h3><p>Slid into a ditch or buried in the mud near Brookhaven, Liberty or Gloster, MS? What to do, what never to do, and how Southwest Towing&#x27;s win…</p></a><a class="card" href="articles/local-man-truck-not-stuck-just-resting-satire/"><h3>SATIRE: Local Man Insists His Truck Is &#x27;Not Stuck, Just Resting&#x27;; Southwest Towing Gently Disagrees</h3><p>SATIRE. A Lincoln County man spent four hours explaining that his half-buried pickup was &#x27;just resting.&#x27; Southwest Towing responded with a w…</p></a></div></section>
 
@@ -1125,23 +1125,6 @@ details{border:var(--line);margin:8px 0;padding:10px 14px}summary{font-weight:70
  <p class="copy">© 2026 Southwest Towing, Brookhaven, Mississippi. Website by Dusty McLean · Ole Brook Web Services.</p>
 </footer>
 <div class="dock"><a href="tel:+16012801312" class="dock-call">📞 Call 601-280-1312</a><a href="sms:+16012801312" class="dock-text">💬 Text Us</a></div>
-<script>
-(function(){var N='+16012801312';
-function smsURL(b){var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);return 'sms:'+N+(ios?'&':'?')+'body='+encodeURIComponent(b);}
-function go(b){location.href=smsURL(b);}
-function withGPS(cb){if(!navigator.geolocation){cb(null);return;}navigator.geolocation.getCurrentPosition(function(p){cb('https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5));},function(){cb(null);},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});}
-document.querySelectorAll('.js-loc').forEach(function(b){b.addEventListener('click',function(){b.textContent='Getting location…';withGPS(function(u){b.textContent='📍 Text my GPS location';go('TOW REQUEST from the website. I need help'+(u?' here: '+u:'. My location: ')+' ');});});});
-document.querySelectorAll('.js-tow').forEach(function(f){f.addEventListener('submit',function(){var v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim();};
-var msg='TOW REQUEST (website)
-Name: '+v('name')+'
-Need: '+v('need')+'
-Vehicle: '+v('vehicle')+'
-Location: '+v('where')+'
-Take it to: '+v('to')+(v('note')?'
-Notes: '+v('note'):'');
-if(f.elements.gps.checked){withGPS(function(u){go(msg+(u?'
-GPS: '+u:''));});}else go(msg);});});
-})();
-</script>
+<script src="/gps-help.js" defer></script>
 </body>
 </html>

@@ -1777,7 +1777,7 @@ details{border:var(--line);margin:8px 0;padding:10px 14px}summary{font-weight:70
 <label for="tf-where">Where are you?</label><input id="tf-where" name="where" value="" placeholder="Mile marker, exit, road or address">
 <label for="tf-to">Where should it go?</label><input id="tf-to" name="to" placeholder="Home, shop or your choice">
 <label for="tf-note">Anything else?</label><textarea id="tf-note" name="note" rows="2"></textarea>
-<p><label style="display:inline;font-weight:400"><input type="checkbox" name="gps" checked style="width:auto"> Attach my GPS location</label></p>
+<p>Next: choose your map, share GPS or enter a landmark, and review your text before sending.</p>
 <button type="submit" class="btn btn-red big">Send by text →</button> <a class="btn btn-black big" href="tel:+16012801312">Or call</a></form>
 <h2>Proper Motorcycle Towing by town</h2><div class="chips"><a href="../../towing/brookhaven-ms/">Brookhaven</a><a href="../../towing/bogue-chitto-ms/">Bogue Chitto</a><a href="../../towing/ruth-ms/">Ruth</a><a href="../../towing/wesson-ms/">Wesson</a><a href="../../towing/hazlehurst-ms/">Hazlehurst</a><a href="../../towing/crystal-springs-ms/">Crystal Springs</a><a href="../../towing/georgetown-ms/">Georgetown</a><a href="../../towing/terry-ms/">Terry</a><a href="../../towing/byram-ms/">Byram</a><a href="../../towing/jackson-ms/">Jackson</a><a href="../../towing/raymond-ms/">Raymond</a><a href="../../towing/utica-ms/">Utica</a><a href="../../towing/clinton-ms/">Clinton</a><a href="../../towing/florence-ms/">Florence</a><a href="../../towing/richland-ms/">Richland</a><a href="../../towing/pearl-ms/">Pearl</a><a href="../../towing/brandon-ms/">Brandon</a><a href="../../towing/mccomb-ms/">McComb</a><a href="../../towing/summit-ms/">Summit</a><a href="../../towing/magnolia-ms/">Magnolia</a><a href="../../towing/osyka-ms/">Osyka</a><a href="../../towing/fernwood-ms/">Fernwood</a><a href="../../towing/liberty-ms/">Liberty</a><a href="../../towing/gloster-ms/">Gloster</a><a href="../../towing/crosby-ms/">Crosby</a><a href="../../towing/centreville-ms/">Centreville</a><a href="../../towing/woodville-ms/">Woodville</a><a href="../../towing/meadville-ms/">Meadville</a><a href="../../towing/bude-ms/">Bude</a><a href="../../towing/roxie-ms/">Roxie</a><a href="../../towing/monticello-ms/">Monticello</a><a href="../../towing/silver-creek-ms/">Silver Creek</a><a href="../../towing/new-hebron-ms/">New Hebron</a><a href="../../towing/tylertown-ms/">Tylertown</a><a href="../../towing/fayette-ms/">Fayette</a><a href="../../towing/natchez-ms/">Natchez</a><a href="../../towing/mendenhall-ms/">Mendenhall</a><a href="../../towing/magee-ms/">Magee</a></div>
 <h2>Other services</h2><div class="cards"><a class="card" href="../../services/24-hour-towing/"><h3>24-Hour Towing</h3><p>Light, medium and heavy-duty towing, day or night</p></a><a class="card" href="../../services/winch-outs/"><h3>Winch-Outs & Ditch Recovery</h3><p>Mud, ditches, soft shoulders and hunting-camp roads</p></a><a class="card" href="../../services/jump-starts/"><h3>Jump Starts</h3><p>Dead battery? We bring the juice</p></a><a class="card" href="../../services/out-of-gas-fuel-delivery/"><h3>Out-of-Gas Fuel Delivery</h3><p>Ran dry? Scott brings it to you</p></a><a class="card" href="../../services/flat-tire-service/"><h3>Flat Tire Service</h3><p>Spare swaps and roadside tire help</p></a><a class="card" href="../../services/lockout-service/"><h3>Lockout Service</h3><p>Keys locked inside? We'll get you back in</p></a><a class="card" href="../../services/motorcycle-towing/"><h3>Proper Motorcycle Towing</h3><p>Your bike rides the flatbed, strapped right</p></a><a class="card" href="../../services/vehicle-storage/"><h3>Secure Vehicle Storage</h3><p>Tow-yard storage and inside-storage options</p></a><a class="card" href="../../services/ride-home-service/"><h3>Ride-Home Service: Truck & Driver Home</h3><p>The redneck Uber: you and your vehicle home in one trip</p></a><a class="card" href="../../services/heavy-duty-towing/"><h3>Medium & Heavy-Duty Towing</h3><p>Work trucks, box trucks and equipment</p></a></div></section>
@@ -1793,23 +1793,6 @@ details{border:var(--line);margin:8px 0;padding:10px 14px}summary{font-weight:70
  <p class="copy">© 2026 Southwest Towing, Brookhaven, Mississippi. Website by Dusty McLean · Ole Brook Web Services.</p>
 </footer>
 <div class="dock"><a href="tel:+16012801312" class="dock-call">📞 Call 601-280-1312</a><a href="sms:+16012801312" class="dock-text">💬 Text Us</a></div>
-<script>
-(function(){var N='+16012801312';
-function smsURL(b){var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);return 'sms:'+N+(ios?'&':'?')+'body='+encodeURIComponent(b);}
-function go(b){location.href=smsURL(b);}
-function withGPS(cb){if(!navigator.geolocation){cb(null);return;}navigator.geolocation.getCurrentPosition(function(p){cb('https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5));},function(){cb(null);},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});}
-document.querySelectorAll('.js-loc').forEach(function(b){b.addEventListener('click',function(){b.textContent='Getting location…';withGPS(function(u){b.textContent='📍 Text my GPS location';go('TOW REQUEST from the website. I need help'+(u?' here: '+u:'. My location: ')+' ');});});});
-document.querySelectorAll('.js-tow').forEach(function(f){f.addEventListener('submit',function(){var v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim();};
-var msg='TOW REQUEST (website)
-Name: '+v('name')+'
-Need: '+v('need')+'
-Vehicle: '+v('vehicle')+'
-Location: '+v('where')+'
-Take it to: '+v('to')+(v('note')?'
-Notes: '+v('note'):'');
-if(f.elements.gps.checked){withGPS(function(u){go(msg+(u?'
-GPS: '+u:''));});}else go(msg);});});
-})();
-</script>
+<script src="/gps-help.js" defer></script>
 </body>
 </html>

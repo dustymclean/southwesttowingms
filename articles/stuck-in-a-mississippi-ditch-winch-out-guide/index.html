@@ -1134,23 +1134,6 @@ details{border:var(--line);margin:8px 0;padding:10px 14px}summary{font-weight:70
  <p class="copy">© 2026 Southwest Towing, Brookhaven, Mississippi. Website by Dusty McLean · Ole Brook Web Services.</p>
 </footer>
 <div class="dock"><a href="tel:+16012801312" class="dock-call">📞 Call 601-280-1312</a><a href="sms:+16012801312" class="dock-text">💬 Text Us</a></div>
-<script>
-(function(){var N='+16012801312';
-function smsURL(b){var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);return 'sms:'+N+(ios?'&':'?')+'body='+encodeURIComponent(b);}
-function go(b){location.href=smsURL(b);}
-function withGPS(cb){if(!navigator.geolocation){cb(null);return;}navigator.geolocation.getCurrentPosition(function(p){cb('https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5));},function(){cb(null);},{enableHighAccuracy:true,timeout:9000,maximumAge:60000});}
-document.querySelectorAll('.js-loc').forEach(function(b){b.addEventListener('click',function(){b.textContent='Getting location…';withGPS(function(u){b.textContent='📍 Text my GPS location';go('TOW REQUEST from the website. I need help'+(u?' here: '+u:'. My location: ')+' ');});});});
-document.querySelectorAll('.js-tow').forEach(function(f){f.addEventListener('submit',function(){var v=function(n){return (f.elements[n]&&f.elements[n].value||'').trim();};
-var msg='TOW REQUEST (website)
-Name: '+v('name')+'
-Need: '+v('need')+'
-Vehicle: '+v('vehicle')+'
-Location: '+v('where')+'
-Take it to: '+v('to')+(v('note')?'
-Notes: '+v('note'):'');
-if(f.elements.gps.checked){withGPS(function(u){go(msg+(u?'
-GPS: '+u:''));});}else go(msg);});});
-})();
-</script>
+<script src="/gps-help.js" defer></script>
 </body>
 </html>
